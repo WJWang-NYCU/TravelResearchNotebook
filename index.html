@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Travel Research Notebook</title>
+  <meta name="description" content="Travel Research Notebook helps you organize each trip into independent Location/Activity notes, timeline events, cards, and reference links." />
+  <meta name="color-scheme" content="light dark" />
+  <style>
+    :root{
+      --bg1: rgba(59,130,246,.14);
+      --bg2: rgba(20,184,166,.10);
+      --bg3: rgba(249,115,22,.08);
+      --card: rgba(255,255,255,.70);
+      --card2: rgba(255,255,255,.55);
+      --text: rgba(17,24,39,.92);
+      --muted: rgba(17,24,39,.62);
+      --border: rgba(17,24,39,.10);
+      --shadow: rgba(0,0,0,.10);
+      --accent: rgb(37,99,235);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --max: 980px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    @media (prefers-color-scheme: dark){
+      :root{
+        --card: rgba(17,24,39,.55);
+        --card2: rgba(17,24,39,.40);
+        --text: rgba(255,255,255,.92);
+        --muted: rgba(255,255,255,.65);
+        --border: rgba(255,255,255,.12);
+        --shadow: rgba(0,0,0,.35);
+      }
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(1200px 800px at 10% 0%, var(--bg1), transparent 60%),
+        radial-gradient(1100px 700px at 90% 20%, var(--bg2), transparent 55%),
+        radial-gradient(900px 700px at 55% 100%, var(--bg3), transparent 60%),
+        linear-gradient(120deg, rgba(255,255,255,.55), rgba(255,255,255,.35));
+      min-height:100vh;
+    }
+    .wrap{
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 28px 18px 56px;
+    }
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom: 18px;
+    }
+    .brand{
+      display:flex;
+      gap:14px;
+      align-items:center;
+      min-width:0;
+    }
+    .icon{
+      width:72px; height:72px;
+      border-radius: 18px;
+      overflow:hidden;
+      flex:0 0 auto;
+      box-shadow: 0 14px 30px var(--shadow);
+      border: 1px solid var(--border);
+      background: var(--card2);
+    }
+    .icon img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .brand h1{
+      margin:0;
+      font-size: 22px;
+      line-height:1.2;
+    }
+    .brand p{
+      margin:6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    nav a{
+      text-decoration:none;
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card2);
+      display:inline-block;
+      font-size: 14px;
+    }
+    nav a:hover{ border-color: rgba(37,99,235,.35); }
+    .hero{
+      padding: 26px 18px;
+      border-radius: var(--radius-xl);
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 50px var(--shadow);
+      margin-bottom: 18px;
+      text-align:center;
+    }
+    .hero .bigicon{
+      width:148px; height:148px;
+      margin: 0 auto 14px;
+      border-radius: 30px;
+      overflow:hidden;
+      box-shadow: 0 16px 42px var(--shadow);
+      border: 1px solid var(--border);
+      background: var(--card2);
+    }
+    .hero .bigicon img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .hero h2{
+      margin: 10px 0 6px;
+      font-size: 30px;
+      letter-spacing: -.01em;
+    }
+    .hero .ver{
+      margin:0;
+      color: var(--muted);
+      font-size: 14px;
+      font-family: var(--mono);
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (min-width: 860px){
+      .grid{ grid-template-columns: 1fr 1fr; }
+    }
+    .card{
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 34px var(--shadow);
+    }
+    .card h3{
+      margin:0 0 12px;
+      font-size: 16px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .badge{
+      width:28px; height:28px;
+      display:inline-grid;
+      place-items:center;
+      border-radius: 10px;
+      background: rgba(37,99,235,.12);
+      border: 1px solid rgba(37,99,235,.20);
+      color: var(--accent);
+      font-weight:700;
+      font-size: 14px;
+      flex:0 0 auto;
+    }
+    .muted{ color: var(--muted); }
+    .list{
+      display:flex;
+      flex-direction:column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .row{
+      display:flex;
+      gap: 10px;
+      align-items:flex-start;
+    }
+    .sf{
+      width:20px;
+      flex:0 0 auto;
+      margin-top: 2px;
+      color: var(--accent);
+      font-weight: 800;
+      text-align:center;
+    }
+    .row .t{
+      font-weight: 700;
+      margin: 0;
+      font-size: 14px;
+    }
+    .row .d{
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .hr{
+      height:1px;
+      background: var(--border);
+      margin: 12px 0;
+    }
+    footer{
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 12px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      flex-wrap:wrap;
+    }
+    .pill{
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card2);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    a.inline{
+      color: var(--accent);
+      text-decoration:none;
+      border-bottom: 1px solid rgba(37,99,235,.35);
+    }
+    a.inline:hover{ border-bottom-color: rgba(37,99,235,.70); }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="icon" aria-hidden="true">
+          <img src="assets/TravelNotebookApp.png" alt="App Icon" />
+        </div>
+        <div style="min-width:0">
+          <h1>Travel Research Notebook</h1>
+          <p class="muted">Organize trips into Location/Activity notes, cards, timeline events, and reference links.</p>
+        </div>
+      </div>
+      <nav>
+        <a href="privacy.html">Privacy Notes</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="bigicon" aria-hidden="true">
+        <img src="assets/TravelNotebookApp.png" alt="Travel Research Notebook App Icon" />
+      </div>
+      <h2>Travel Research Notebook</h2>
+      <p class="ver">Version <span id="version">-</span> (<span id="build">-</span>)</p>
+      <p class="muted" style="max-width: 720px; margin: 12px auto 0; line-height: 1.55;">
+        Travel Research Notebook helps you organize each trip into independent <strong>Location/Activity</strong> notes,
+        timeline events, cards, and reference links. Use it as your trip planning workspace and keep old trips archived for future review.
+      </p>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3><span class="badge">✦</span> What This App Is For</h3>
+        <p class="muted" style="margin:0; line-height:1.55;">
+          Travel Research Notebook helps you organize each trip into independent Location/Activity notes, timeline events, cards, and reference links.
+        </p>
+        <p class="muted" style="margin:10px 0 0; line-height:1.55;">
+          Use it as your trip planning workspace and keep old trips archived for future review.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3><span class="badge">1</span> How To Use</h3>
+
+        <div class="list">
+          <div class="row">
+            <div class="sf">1</div>
+            <div>
+              <p class="t">Create or select a trip</p>
+              <p class="d">Open the Trips menu to start a new trip or switch between active trips.</p>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="sf">2</div>
+            <div>
+              <p class="t">Add Location/Activity</p>
+              <p class="d">Use the plus button to add place details, hotel info, tags, and links.</p>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="sf">3</div>
+            <div>
+              <p class="t">Build research cards</p>
+              <p class="d">Inside each Location/Activity, add category cards and pin key cards for overview.</p>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="sf">4</div>
+            <div>
+              <p class="t">Plan timeline</p>
+              <p class="d">Add timeline events to track what to do and when.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="badge">★</span> Key Features</h3>
+
+        <div class="list">
+          <div class="row">
+            <div class="sf">🧳</div>
+            <div>
+              <p class="t">Multi-trip Workspace</p>
+              <p class="d">Each trip is separated to avoid cross-trip data mixing.</p>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="sf">🗄️</div>
+            <div>
+              <p class="t">Trip Archive</p>
+              <p class="d">Archive finished trips and restore them anytime.</p>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="sf">🗺️</div>
+            <div>
+              <p class="t">Map Preview</p>
+              <p class="d">Address and map links can show map previews with one-tap open.</p>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="sf">🔗</div>
+            <div>
+              <p class="t">Rich Link Preview</p>
+              <p class="d">Reference URLs support metadata previews and caching.</p>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="sf">⬆️</div>
+            <div>
+              <p class="t">Import / Export</p>
+              <p class="d">Back up data and transfer notebook content between devices.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="badge">⛁</span> Data & Backup Tips</h3>
+        <p class="muted" style="margin:0; line-height:1.55;">
+          Import replaces existing data. Export before import if you want a backup copy.
+        </p>
+        <p class="muted" style="margin:10px 0 0; line-height:1.55;">
+          Sample data is for quick demo and should be used in an empty trip.
+        </p>
+
+        <div class="hr"></div>
+
+        <p style="margin:0;">
+          <span class="muted">Author</span>
+          <span style="margin-left:8px; font-weight:700;">WJ Wang</span>
+        </p>
+
+        <p class="muted" style="margin:10px 0 0;">
+          Read more: <a class="inline" href="privacy.html">Privacy Notes</a>
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="pill">Travel Research Notebook</div>
+      <div class="muted">© <span id="year"></span> WJ Wang</div>
+    </footer>
+  </div>
+
+  <script>
+    // Optional: fill year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Optional: You can hardcode these if you want
+     document.getElementById("version").textContent = "1.0";
+     document.getElementById("build").textContent = "1";
+  </script>
+</body>
+</html>
